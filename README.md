@@ -1,4 +1,4 @@
-# n8n-nodes-ytranscript
+# n8n-nodes-ytranscript-api
 
 An [n8n](https://n8n.io/) community node for the [yTranscript API](https://ytranscript.com/developers). Get the transcript of any YouTube video, including videos without captions (transcribed with AI), plus video metadata and the videos of a channel or playlist.
 
@@ -15,7 +15,7 @@ It works on n8n Cloud and self-hosted n8n, and it can be used as a tool by n8n's
 
 ## Installation
 
-In n8n, go to **Settings > Community nodes**, select **Install**, enter `n8n-nodes-ytranscript` and confirm. See n8n's [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) for details.
+In n8n, go to **Settings > Community nodes**, select **Install**, enter `n8n-nodes-ytranscript-api` and confirm. See n8n's [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) for details.
 
 Then add the **yTranscript** node to a workflow from the nodes panel.
 

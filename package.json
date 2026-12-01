@@ -1,5 +1,5 @@
 {
-	"name": "n8n-nodes-ytranscript",
+	"name": "n8n-nodes-ytranscript-api",
 	"version": "0.1.0",
 	"description": "n8n node for the yTranscript API: YouTube transcripts, video metadata and channel or playlist video lists.",
 	"license": "MIT",
@@ -18,10 +18,10 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/nnnoel/n8n-nodes-ytranscript.git"
+		"url": "git+https://github.com/nnnoel/n8n-nodes-ytranscript-api.git"
 	},
 	"bugs": {
-		"url": "https://github.com/nnnoel/n8n-nodes-ytranscript/issues"
+		"url": "https://github.com/nnnoel/n8n-nodes-ytranscript-api/issues"
 	},
 	"scripts": {
 		"build": "n8n-node build",

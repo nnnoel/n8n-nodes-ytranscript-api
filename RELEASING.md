@@ -23,7 +23,7 @@ Never publish with `npm publish` from your machine: `prepublishOnly` blocks it, 
 
 After a release with provenance:
 
-1. Run `npx @n8n/scan-community-package@<exact version> n8n-nodes-ytranscript` (pin a version published more than 48 hours earlier) and fix anything it reports.
+1. Run `npx @n8n/scan-community-package@<exact version> n8n-nodes-ytranscript-api` (pin a version published more than 48 hours earlier) and fix anything it reports.
 2. Submit the package at [creators.n8n.io/nodes](https://creators.n8n.io/nodes). Review takes up to four weeks.
 
 ## Updating the tooling

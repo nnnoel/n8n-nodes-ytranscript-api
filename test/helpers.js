@@ -8,7 +8,7 @@ const { YTranscript } = require('../dist/nodes/YTranscript/YTranscript.node.js')
 const NODE = {
 	id: 'test-node',
 	name: 'yTranscript',
-	type: 'n8n-nodes-ytranscript.yTranscript',
+	type: 'n8n-nodes-ytranscript-api.yTranscript',
 	typeVersion: 1,
 	position: [0, 0],
 	parameters: {},

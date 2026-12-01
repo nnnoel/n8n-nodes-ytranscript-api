@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-ytranscript.yTranscript",
+	"node": "n8n-nodes-ytranscript-api.yTranscript",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Marketing & Content", "Data & Storage"],
