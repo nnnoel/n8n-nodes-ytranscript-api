@@ -1,0 +1,61 @@
+{
+	"name": "n8n-nodes-ytranscript",
+	"version": "0.1.0",
+	"description": "n8n node for the yTranscript API: YouTube transcripts, video metadata and channel or playlist video lists.",
+	"license": "MIT",
+	"homepage": "https://ytranscript.com/developers",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"youtube",
+		"transcript",
+		"captions",
+		"ytranscript"
+	],
+	"author": {
+		"name": "Noel Colon",
+		"email": "14010887+nnnoel@users.noreply.github.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/nnnoel/n8n-nodes-ytranscript.git"
+	},
+	"bugs": {
+		"url": "https://github.com/nnnoel/n8n-nodes-ytranscript/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "n8n-node build && node --test \"test/**/*.test.js\"",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/YTranscriptApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/YTranscript/YTranscript.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "0.58.8",
+		"auto-changelog": "2.7.0",
+		"eslint": "9.32.0",
+		"n8n-workflow": "2.48.3",
+		"prettier": "3.6.2",
+		"release-it": "21.1.3",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

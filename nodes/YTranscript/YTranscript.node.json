@@ -1,0 +1,19 @@
+{
+	"node": "n8n-nodes-ytranscript.yTranscript",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Data & Storage"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://ytranscript.com/developers"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://ytranscript.com/developers"
+			}
+		]
+	},
+	"alias": ["YouTube", "Transcript", "Captions", "Subtitles", "Video"]
+}
