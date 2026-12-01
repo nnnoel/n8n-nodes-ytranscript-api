@@ -42,10 +42,12 @@ test('description: tool-usable, credential wired, resources and operations', () 
 	assert.equal(description.usableAsTool, true);
 	assert.deepEqual(description.credentials, [{ name: 'yTranscriptApi', required: true }]);
 	const resource = description.properties.find((p) => p.name === 'resource');
-	assert.deepEqual(
-		resource.options.map((o) => o.value).sort(),
-		['channel', 'playlist', 'transcript', 'video'],
-	);
+	assert.deepEqual(resource.options.map((o) => o.value).sort(), [
+		'channel',
+		'playlist',
+		'transcript',
+		'video',
+	]);
 	const notice = description.properties.find((p) => p.name === 'costNotice');
 	assert.match(notice.displayName, /transcribed with AI and billed per minute/);
 });
@@ -90,7 +92,12 @@ test('transcript: ID goes in videoId, joins text, returns the body as is', async
 test('transcript: URL goes in url; lang, metadata and max_units are sent', async () => {
 	const url = 'https://youtu.be/dQw4w9WgXcQ?t=42';
 	const { requests } = await run(
-		[transcriptParams({ video: `  ${url} `, options: { lang: ' es ', metadata: true, maxUnits: 30 } })],
+		[
+			transcriptParams({
+				video: `  ${url} `,
+				options: { lang: ' es ', metadata: true, maxUnits: 30 },
+			}),
+		],
 		[response(200, transcriptBody)],
 	);
 	assert.deepEqual(requests[0].qs, { url, lang: 'es', metadata: 'true', max_units: '30' });
@@ -160,7 +167,16 @@ test('channel: one item per video, limit sent, filters sent, published_after as 
 
 test('playlist: a limit above 500 follows next_cursor and asks only for what is left', async () => {
 	const { output, requests } = await run(
-		[{ resource: 'playlist', operation: 'getVideos', playlist: 'PL123', returnAll: false, limit: 700, options: {} }],
+		[
+			{
+				resource: 'playlist',
+				operation: 'getVideos',
+				playlist: 'PL123',
+				returnAll: false,
+				limit: 700,
+				options: {},
+			},
+		],
 		[
 			response(200, { type: 'playlist', videos: listed(500, 'a'), next_cursor: 'c1' }),
 			response(200, { type: 'playlist', videos: listed(500, 'b'), next_cursor: 'c2' }),
@@ -173,7 +189,15 @@ test('playlist: a limit above 500 follows next_cursor and asks only for what is 
 
 test('return all: pages of 500 until next_cursor is null, empty pages included', async () => {
 	const { output, requests, unusedReplies } = await run(
-		[{ resource: 'playlist', operation: 'getVideos', playlist: 'PL123', returnAll: true, options: {} }],
+		[
+			{
+				resource: 'playlist',
+				operation: 'getVideos',
+				playlist: 'PL123',
+				returnAll: true,
+				options: {},
+			},
+		],
 		[
 			response(200, { videos: listed(500, 'a'), next_cursor: 'c1' }),
 			response(200, { videos: [], next_cursor: 'c2' }),
@@ -194,7 +218,15 @@ test('return all: pages of 500 until next_cursor is null, empty pages included',
 
 test('return all: stops if the API repeats the same cursor', async () => {
 	const { output, requests } = await run(
-		[{ resource: 'channel', operation: 'getVideos', channel: 'UCabc', returnAll: true, options: {} }],
+		[
+			{
+				resource: 'channel',
+				operation: 'getVideos',
+				channel: 'UCabc',
+				returnAll: true,
+				options: {},
+			},
+		],
 		[
 			response(200, { videos: listed(1), next_cursor: 'same' }),
 			response(200, { videos: listed(1, 'x'), next_cursor: 'same' }),
@@ -206,7 +238,16 @@ test('return all: stops if the API repeats the same cursor', async () => {
 
 test('published after: a bad date is a NodeOperationError', async () => {
 	const { error, requests } = await run(
-		[{ resource: 'channel', operation: 'getVideos', channel: '@x', returnAll: false, limit: 5, options: { publishedAfter: 'last week' } }],
+		[
+			{
+				resource: 'channel',
+				operation: 'getVideos',
+				channel: '@x',
+				returnAll: false,
+				limit: 5,
+				options: { publishedAfter: 'last week' },
+			},
+		],
 		[],
 	);
 	assert.equal(requests.length, 0);
@@ -228,7 +269,13 @@ const apiErrorCases = [
 	{
 		name: '402 quota_exceeded',
 		reply: response(402, {
-			error: { code: 'quota_exceeded', message: 'Monthly quota of 50 units exhausted.', quota: 50, used: 50, top_up_units: 0 },
+			error: {
+				code: 'quota_exceeded',
+				message: 'Monthly quota of 50 units exhausted.',
+				quota: 50,
+				used: 50,
+				top_up_units: 0,
+			},
 		}),
 		code: 'quota_exceeded',
 		httpCode: '402',
@@ -244,7 +291,12 @@ const apiErrorCases = [
 	{
 		name: '422 max_units_exceeded with an estimate',
 		reply: response(422, {
-			error: { code: 'max_units_exceeded', message: 'Too expensive.', max_units: 1, estimated_units: 12 },
+			error: {
+				code: 'max_units_exceeded',
+				message: 'Too expensive.',
+				max_units: 1,
+				estimated_units: 12,
+			},
 		}),
 		code: 'max_units_exceeded',
 		httpCode: '422',
@@ -253,16 +305,26 @@ const apiErrorCases = [
 	{
 		name: '422 max_units_exceeded without an estimate',
 		reply: response(422, {
-			error: { code: 'max_units_exceeded', message: 'Too expensive.', max_units: 1, estimated_units: null },
+			error: {
+				code: 'max_units_exceeded',
+				message: 'Too expensive.',
+				max_units: 1,
+				estimated_units: null,
+			},
 		}),
 		code: 'max_units_exceeded',
 		httpCode: '422',
-		description: /would cost more than 'Max Units' allows\. AI transcription costs 1 unit per minute/,
+		description:
+			/would cost more than 'Max Units' allows\. AI transcription costs 1 unit per minute/,
 	},
 	{
 		name: '429 rate_limited keeps retry_after_seconds',
 		reply: response(429, {
-			error: { code: 'rate_limited', message: 'Rate limit of 60 requests/minute exceeded.', retry_after_seconds: 60 },
+			error: {
+				code: 'rate_limited',
+				message: 'Rate limit of 60 requests/minute exceeded.',
+				retry_after_seconds: 60,
+			},
 		}),
 		code: 'rate_limited',
 		httpCode: '429',
@@ -304,7 +366,10 @@ for (const c of apiErrorCases) {
 }
 
 test('error: network failure is a NodeApiError with network_error', async () => {
-	const { error } = await run([transcriptParams()], [new Error('getaddrinfo ENOTFOUND ytranscript.com')]);
+	const { error } = await run(
+		[transcriptParams()],
+		[new Error('getaddrinfo ENOTFOUND ytranscript.com')],
+	);
 	assert.equal(error.constructor.name, 'NodeApiError');
 	// n8n swaps messages with OS error codes for its standard connection message.
 	assert.match(error.message, /connection cannot be established/);
@@ -323,7 +388,11 @@ test('continueOnFail: failed item becomes an error item, other items still run',
 		[transcriptParams({ video: 'aaaaaaaaaaa' }), transcriptParams({ video: 'bbbbbbbbbbb' })],
 		[
 			response(429, {
-				error: { code: 'rate_limited', message: 'Rate limit of 60 requests/minute exceeded.', retry_after_seconds: 60 },
+				error: {
+					code: 'rate_limited',
+					message: 'Rate limit of 60 requests/minute exceeded.',
+					retry_after_seconds: 60,
+				},
 			}),
 			response(200, transcriptBody),
 		],
@@ -335,7 +404,10 @@ test('continueOnFail: failed item becomes an error item, other items still run',
 	assert.equal(output[0].json.code, 'rate_limited');
 	assert.equal(output[0].json.status, 429);
 	assert.equal(output[0].json.retry_after_seconds, 60);
-	assert.match(output[0].json.error, /Rate limit of 60 requests\/minute exceeded\. \[rate_limited\]/);
+	assert.match(
+		output[0].json.error,
+		/Rate limit of 60 requests\/minute exceeded\. \[rate_limited\]/,
+	);
 	assert.match(output[0].json.description, /Retry after 60 seconds/);
 	assert.equal(output[1].json.text, 'Never gonna give you up');
 });
@@ -343,7 +415,16 @@ test('continueOnFail: failed item becomes an error item, other items still run',
 test('continueOnFail: max_units_exceeded keeps estimated_units', async () => {
 	const { output } = await run(
 		[transcriptParams({ options: { maxUnits: 1 } })],
-		[response(422, { error: { code: 'max_units_exceeded', message: 'Too expensive.', max_units: 1, estimated_units: 9 } })],
+		[
+			response(422, {
+				error: {
+					code: 'max_units_exceeded',
+					message: 'Too expensive.',
+					max_units: 1,
+					estimated_units: 9,
+				},
+			}),
+		],
 		{ continueOnFail: true },
 	);
 	assert.equal(output[0].json.code, 'max_units_exceeded');
