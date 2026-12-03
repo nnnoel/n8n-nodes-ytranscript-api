@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- The package's author email is noel@ytranscript.com, an address that receives mail (n8n sends its verification token there).
+
 ## 0.1.1
 
 - Published from GitHub Actions through npm trusted publishing: no access token is stored anywhere, and every version carries a provenance statement.
