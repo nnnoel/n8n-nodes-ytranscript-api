@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-ytranscript-api",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n node for the yTranscript API: YouTube transcripts, video metadata and channel or playlist video lists.",
 	"license": "MIT",
 	"homepage": "https://ytranscript.com/developers",

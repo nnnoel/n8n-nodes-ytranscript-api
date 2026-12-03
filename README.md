@@ -111,6 +111,7 @@ With **Settings > On Error > Continue** (or the legacy **Continue On Fail**), a 
 ## Resources
 
 - [yTranscript API documentation](https://ytranscript.com/developers)
+- The same API outside n8n: the [Python client](https://pypi.org/project/ytranscript-api/) and the [JavaScript client](https://www.npmjs.com/package/ytranscript-api)
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
 
 ## License

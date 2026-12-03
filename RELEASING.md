@@ -10,6 +10,13 @@ n8n only verifies community nodes published from GitHub Actions with an npm prov
    - **A. Trusted Publishing (recommended, no secret):** on npmjs.com open the package's **Settings > Publish access > Trusted Publishers**, add **GitHub Actions** with the repository owner, the repository name and the workflow file `publish.yml`. Leave the `NPM_TOKEN` secret unset.
    - **B. Token:** create a granular access token on npmjs.com limited to this package with read and write access, and store it as the `NPM_TOKEN` Actions secret of the repository. Delete the secret once Trusted Publishing works.
 
+**Done 2026-12-03.** 0.1.0 was published with a 7-day token (option B), then the trusted publisher was added (GitHub Actions, `nnnoel/n8n-nodes-ytranscript-api`, `publish.yml`, no environment, npm publish allowed), the `NPM_TOKEN` secret and the npm token were deleted, and 0.1.1 was the first tokenless release. Releases now need no secret. Things learned:
+
+- `publishConfig.access` must be `public` in `package.json`: npm refuses to generate provenance for a new package otherwise.
+- npm holds a brand-new package for a few minutes of review: the registry shows a `0.0.0-stage` placeholder until the real version is released. Nothing needs approving.
+- A new trusted publisher is "pending validation" until one release goes through it, and lapses if none does within two days.
+- npm limits a token's name to 40 characters and its description to 120.
+
 ## Each release
 
 1. Make sure `main` is clean, pushed and green in CI.
